@@ -885,11 +885,11 @@ export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[k
 export const PostScalarFieldEnum = {
   id: 'id',
   title: 'title',
-  slug: 'slug',
   content: 'content',
   excerpt: 'excerpt',
   coverImage: 'coverImage',
   published: 'published',
+  category: 'category',
   authorId: 'authorId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

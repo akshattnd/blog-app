@@ -1,12 +1,12 @@
-export const safeAction = async <T, Args>(action:(args:Args) => Promise<T>, args:Args) => {
+export const safeAction = (fn: Function) => async (...args: any[]) => {
   try {
-    return await action(args);
+    return await fn(...args);
   } catch (error) {
     console.error(error);
     Response.json({
-        error: (error as Error).message,
-        success: false,
-        message: "Internal Server Error",
+      error: (error as Error).message,
+      success: false,
+      message: "Internal Server Error",
     }, { status: 500 });
   }
 };

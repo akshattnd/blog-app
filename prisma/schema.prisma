@@ -82,12 +82,12 @@ model Verification {
 model Post{
   id          String   @id @default(cuid())
   title       String
-  slug        String   @unique
+  // slug        String   @unique
   content     String
   excerpt     String?
   coverImage  String?
   published   Boolean  @default(false)
-
+  category    String
   authorId    String
   author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
