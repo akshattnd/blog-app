@@ -1,9 +1,26 @@
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { safeAction } from "@/lib/safeAction";
+import { createPostSchema } from "@/schema/post";
+import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 // create post
 export const POST = safeAction(async (req: Request) => {
-
+    const session = await auth.api.getSession({
+        headers: await headers()
+    })
+    if (!session) {
+        return NextResponse.json({
+            success: false, message: 'Unauthorized'
+        }, { status: 401 })
+    }
+    const { data, success, error } = createPostSchema.safeParse(await req.json());
+    if (!success) {
+        return NextResponse.json({ success: false, message: "Validation Error", errors: error.flatten().fieldErrors })
+    }
+    const userId = session.user.id;
+    const newPost = await prisma.post.create({ data: { ...data, authorId: userId } })
+    return NextResponse.json({ success: true, message: 'Post created', data: newPost }, { status: 201 })
 })
 // get posts
 export const GET = safeAction(async (req: Request) => {
