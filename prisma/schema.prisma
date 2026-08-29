@@ -10,12 +10,12 @@ generator client {
 }
 
 datasource db {
-  provider = "mongodb"
+  provider = "postgres"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id            String    @id @map("_id") 
+  id            String    @id @default(cuid()) 
   name          String
   email         String
   emailVerified Boolean   @default(false)
@@ -24,13 +24,13 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
-
+  posts         Post[]
   @@unique([email])
   @@map("user")
 }
 
 model Session {
-  id        String   @id @map("_id")
+  id        String   @id @default(cuid())
   expiresAt DateTime
   token     String
   createdAt DateTime @default(now())
@@ -46,7 +46,7 @@ model Session {
 }
 
 model Account {
-  id                    String    @id @map("_id")
+  id                    String    @id @default(cuid())
   issuer                String
   accountId             String
   providerId            String
@@ -68,7 +68,7 @@ model Account {
 }
 
 model Verification {
-  id         String   @id @map("_id")
+  id         String   @id @default(cuid())
   identifier String
   value      String
   expiresAt  DateTime
@@ -80,7 +80,7 @@ model Verification {
 }
 
 model Post{
-  id          String   @id @map("_id")
+  id          String   @id @default(cuid())
   title       String
   slug        String   @unique
   content     String

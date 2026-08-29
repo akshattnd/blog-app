@@ -7,7 +7,7 @@ export const auth = betterAuth({
     enabled: true, 
   },
   database:prismaAdapter(prisma, {
-    provider: "mongodb",
+    provider: "postgresql",
   }),
    plugins: [nextCookies()] // make sure this is the last plugin in the array
 });
