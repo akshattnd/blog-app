@@ -2,7 +2,8 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { authClient } from "@/lib/auth-client";
-
+import { toast } from "@/components/ui/toast";
+import { useRouter } from "next/navigation";
 import { signIn, type SignIn } from '@/schema/auth'
 import {
     Card,
@@ -24,6 +25,7 @@ import { Button } from '@/components/ui/button'
 import Link from "next/link";
 
 const page = () => {
+    const router = useRouter()
     const form = useForm<SignIn>({
         resolver: zodResolver(signIn),
         defaultValues: {
@@ -34,11 +36,20 @@ const page = () => {
     async function onSubmit(data: SignIn) {
         const res = await authClient.signIn.email(data)
         if (res.error) {
-            console.error(res.error)
-            return
-        }
+            toast.add({
+                type: "error",
+                description: res.error.message
+            })
 
-        console.log(res.data)
+        } else {
+
+            toast.add({
+                type: 'success',
+                description: "Login success"
+            })
+
+        }
+        router.push("/")
 
     }
 

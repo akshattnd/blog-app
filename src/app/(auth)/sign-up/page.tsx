@@ -21,8 +21,10 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Button } from '@/components/ui/button'
-
+import { toast } from "@/components/ui/toast";
+import { useRouter } from "next/navigation";
 const page = () => {
+    const router = useRouter()
     const form = useForm<SignUp>({
         resolver: zodResolver(signUp),
         defaultValues: {
@@ -34,12 +36,17 @@ const page = () => {
     async function onSubmit(data: SignUp) {
         const res = await authClient.signUp.email(data)
         if (res.error) {
-            console.error(res.error)
+            toast.add({
+                type: "error",
+                description: res.error.message
+            })
             return
         }
-
-        console.log(res.data)
-
+        toast.add({
+            type: 'success',
+            description: "Sign up success plz login to continue"
+        })
+        router.push("/sign-in")
     }
 
     return (
@@ -134,7 +141,7 @@ const page = () => {
                     </Button>
                 </Field>
                 <Button variant={'link'}>
-                <Link href='/sign-in'>Sign in</Link>
+                    <Link href='/sign-in'>Sign in</Link>
                 </Button>
             </CardFooter>
         </Card>
