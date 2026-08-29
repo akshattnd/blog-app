@@ -1,14 +1,59 @@
+import { auth } from "@/lib/auth"
+import { prisma } from "@/lib/prisma"
 import { safeAction } from "@/lib/safeAction"
+import { createPostSchema } from "@/schema/post"
+import { NextResponse } from "next/server"
 type Params = { params: Promise<{ postId: string }> }
 // update post
-export const Put = safeAction(async (req: Request, { params }: Params) => {
+
+export const GET = safeAction(async (req: Request, { params }: Params) => {
+    const { postId } = await params;
+    const session = await auth.api.getSession()
+    if (!session) return NextResponse.json({ success: false, message: "Unauthorized" })
+    const post = await prisma.post.findFirst({
+        where: {
+            id: postId
+        }
+    })
+    if (!post) {
+        return NextResponse.json({ success: false, message: 'Not found' }, { status: 404 })
+    }
+    return NextResponse.json({ success: true, message: 'post found', data: post })
 
 })
-// get single post
-export const GET = safeAction(async (req: Request, { params }: Params) => {
 
+export const PUT = safeAction(async (req: Request, { params }: Params) => {
+    const { postId } = await params;
+    const session = await auth.api.getSession()
+    if (!session) return NextResponse.json({ success: false, message: "Unauthorized" })
+    const { data, success, error } = createPostSchema.safeParse(await req.json())
+    if (!success) {
+        return Response.json({ success: false, message: "Validation error", errors: error.flatten().fieldErrors }, { status: 400 })
+    }
+    const updatedPost = await prisma.post.update({
+        where: {
+            id: postId
+        },
+        data: { ...data }
+    })
+    return Response.json({
+        success: true, message: 'Post updated', data: updatedPost
+    })
 })
 // delete post
 export const DELETE = safeAction(async (req: Request, { params }: Params) => {
+    const session = await auth.api.getSession()
+    if (!session) return NextResponse.json({ success: false, message: "Unauthorized" })
+    const { postId } = await params;
+    const deletedPost = await prisma.post.delete({
+        where: {
+            id: postId,
+            authorId: session.user.id
+        }
+    })
+    if (!deletedPost) {
+        return NextResponse.json({ success: false, message: "Not found" }, { status: 404 })
+    }
+    return NextResponse.json({ success: true, message: "Post deleted successfully!" })
 
 })
