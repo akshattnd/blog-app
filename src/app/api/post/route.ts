@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { safeAction } from "@/lib/safeAction";
 import { createPostSchema } from "@/schema/post";
+import { ChartNoAxesColumnDecreasing } from "lucide-react";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 // create post

@@ -3,11 +3,12 @@
 import { useParams } from "next/navigation";
 
 import PostDetail from "@/components/post/PostDetails";
-import { usePost } from "@/hook/usePost";
+import { usePost } from "@/hook/post";
 import { authClient } from "@/lib/auth-client";
 
 export default function PostPage() {
- 
+  const { data: session } = authClient.useSession()
+
   const params = useParams();
 
   const id = params.postId as string;
@@ -35,9 +36,17 @@ export default function PostPage() {
     );
   }
 
+  if (!session) {
+    return (
+      <main className="container mx-auto px-4 py-8">
+        <div>Login to view Post.</div>
+      </main>
+    );
+  }
+
+
   const post = data?.data;
 
-  console.log(data)
   if (!post) {
     return (
       <main className="container mx-auto px-4 py-8">

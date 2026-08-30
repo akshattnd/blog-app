@@ -27,5 +27,6 @@ export const createPostSchema = z.object({
         .trim()
         .min(1, "Category is required")
         .max(50, "Category cannot exceed 50 characters"),
+    published: z.boolean().default(true).optional()
 });
 export type CreatePost = z.infer<typeof createPostSchema>

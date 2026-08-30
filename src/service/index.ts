@@ -1,4 +1,4 @@
-import { Post, ApiResponse, GetPostsParams,  } from "@/types";
+import { Post, ApiResponse, GetPostsParams, CreatePostInput,  } from "@/types";
 export async function getPosts({
   limit = 10,
   skip = 0,
@@ -33,4 +33,26 @@ export async function getPost(
   }
 
   return response.json();
+}
+
+
+
+export async function createPost(
+  payload: CreatePostInput
+): Promise<ApiResponse<Post>> {
+  const response = await fetch("/api/post", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const result: ApiResponse<Post> = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to create post");
+  }
+
+  return result;
 }

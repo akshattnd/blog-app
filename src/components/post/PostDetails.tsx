@@ -9,10 +9,10 @@ export default function PostDetail({ post }: PostDetailProps) {
   return (
     <article className="mx-auto max-w-4xl">
       {/* Image */}
-      {post.imageUrl && (
+      {post.coverImage && (
         <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-xl">
           <Image
-            src={post.imageUrl}
+            src={post.coverImage}
             alt={post.title}
             fill
             className="object-cover"
