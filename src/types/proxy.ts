@@ -7,13 +7,11 @@ export async function proxy(request: NextRequest) {
         headers: await headers()
     })
 
-    if(!session) {
+    if (!session) {
         return NextResponse.redirect(new URL("/sign-in", request.url));
     }
-
     return NextResponse.next();
 }
-
 export const config = {
-  matcher: ["/dashboard"], // Specify the routes the middleware applies to
+    matcher: ["/dashboard", "/", , "/posts/*", "/sign-in", "/sign-up"], // Specify the routes the middleware applies to
 };

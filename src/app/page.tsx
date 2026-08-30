@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import PostList from "@/components/post/PostList";
-import { usePosts } from "@/hook/usePost";
+import { usePosts } from "@/hook/usePosts";
 
 import {
   Pagination,

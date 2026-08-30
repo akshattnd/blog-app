@@ -3,11 +3,19 @@ export interface Post {
   title: string;
   content: string;
   imageUrl?: string | null;
+  author: User;
+  authorId: string;
   createdAt: string;
   updatedAt: string;
 }
+export interface User {
+  id: string,
+  email: string,
+  name: string,
+  image: string | null
 
-export  interface GetPostsParams {
+}
+export interface GetPostsParams {
   limit?: number;
   skip?: number;
   category?: string;

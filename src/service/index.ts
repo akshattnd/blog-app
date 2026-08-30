@@ -21,3 +21,16 @@ export async function getPosts({
 
   return response.json();
 }
+
+
+export async function getPost(
+  id: string
+): Promise<ApiResponse<Post>> {
+  const response = await fetch(`/api/post/${id}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch post");
+  }
+
+  return response.json();
+}
