@@ -102,8 +102,99 @@ const posts = [
     category: "Next.js",
     published: false,
   },
-];
 
+  // 10 new posts
+  {
+    title: "Understanding the JavaScript Event Loop",
+    content:
+      "The JavaScript event loop allows asynchronous operations to run without blocking the main thread. Learn how the call stack, callback queue, and microtask queue work together.",
+    excerpt: "Understand how JavaScript handles asynchronous code.",
+    coverImage: "https://picsum.photos/seed/eventloop/1200/600",
+    category: "JavaScript",
+    published: true,
+  },
+  {
+    title: "REST API Best Practices",
+    content:
+      "A well-designed REST API should use meaningful resources, HTTP methods, consistent status codes, validation, pagination, and predictable response formats.",
+    excerpt: "Practical principles for designing clean REST APIs.",
+    coverImage: "https://picsum.photos/seed/restapi/1200/600",
+    category: "Backend",
+    published: true,
+  },
+  {
+    title: "Pagination in Web Applications",
+    content:
+      "Pagination helps applications handle large datasets efficiently. Learn how limit, offset, skip, total, and hasMore values can be used to build paginated APIs.",
+    excerpt: "Learn how to build efficient paginated APIs.",
+    coverImage: "https://picsum.photos/seed/pagination/1200/600",
+    category: "Backend",
+    published: true,
+  },
+  {
+    title: "State Management with Zustand",
+    content:
+      "Zustand is a lightweight state management library for React applications. It provides a simple API for creating and accessing global application state.",
+    excerpt: "Learn the basics of state management with Zustand.",
+    coverImage: "https://picsum.photos/seed/zustand/1200/600",
+    category: "React",
+    published: true,
+  },
+  {
+    title: "TanStack Query for Server State",
+    content:
+      "TanStack Query simplifies server-state management by providing caching, background refetching, mutations, pagination, and query invalidation.",
+    excerpt: "Manage API data efficiently with TanStack Query.",
+    coverImage: "https://picsum.photos/seed/tanstack/1200/600",
+    category: "React",
+    published: true,
+  },
+  {
+    title: "Caching Strategies for Backend Systems",
+    content:
+      "Caching can significantly improve application performance by reducing repeated database and API requests. Redis is commonly used for fast in-memory caching.",
+    excerpt: "Learn how caching improves backend performance.",
+    coverImage: "https://picsum.photos/seed/caching/1200/600",
+    category: "Backend",
+    published: true,
+  },
+  {
+    title: "Redis Fundamentals",
+    content:
+      "Redis is an in-memory data store commonly used for caching, sessions, queues, rate limiting, and real-time application features.",
+    excerpt: "An introduction to Redis and its common use cases.",
+    coverImage: "https://picsum.photos/seed/redis/1200/600",
+    category: "Database",
+    published: true,
+  },
+  {
+    title: "Introduction to Data Structures",
+    content:
+      "Data structures provide efficient ways to organize and access data. Arrays, linked lists, stacks, queues, trees, and graphs are fundamental concepts for every developer.",
+    excerpt: "Explore the fundamental data structures used in programming.",
+    coverImage: "https://picsum.photos/seed/datastructures/1200/600",
+    category: "DSA",
+    published: true,
+  },
+  {
+    title: "Binary Search Explained",
+    content:
+      "Binary search efficiently finds an element in a sorted collection by repeatedly dividing the search space in half. It provides O(log n) time complexity.",
+    excerpt: "Learn binary search with an easy-to-understand approach.",
+    coverImage: "https://picsum.photos/seed/binarysearch/1200/600",
+    category: "DSA",
+    published: true,
+  },
+  {
+    title: "Git and GitHub Workflow",
+    content:
+      "Git helps developers track code changes and collaborate effectively. Learn about branches, commits, pull requests, merging, and resolving conflicts.",
+    excerpt: "Learn a practical Git and GitHub workflow for development.",
+    coverImage: "https://picsum.photos/seed/github/1200/600",
+    category: "DevOps",
+    published: true,
+  },
+];
 async function main() {
   // Get an existing user
   const user = await prisma.user.findFirst();
