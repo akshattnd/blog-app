@@ -4,7 +4,7 @@ import { Controller, useForm } from "react-hook-form"
 import { authClient } from "@/lib/auth-client";
 import { toast } from "@/components/ui/toast";
 import { useRouter } from "next/navigation";
-import { signIn, type SignIn } from '@/schema/auth'
+import { signIn, type SignIn } from '../../../../auth'
 import {
     Card,
     CardContent,

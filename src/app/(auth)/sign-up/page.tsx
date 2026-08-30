@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
-import { signUp, type SignUp } from '@/schema/auth'
+import { signUp, type SignUp } from '../../../../auth'
 import {
     Card,
     CardContent,

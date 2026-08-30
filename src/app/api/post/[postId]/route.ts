@@ -13,7 +13,17 @@ export const GET = safeAction(async (req: Request, { params }: Params) => {
     const post = await prisma.post.findFirst({
         where: {
             id: postId
+        },
+        include: {
+            author: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true
+                }
+            }
         }
+
     })
     if (!post) {
         return NextResponse.json({ success: false, message: 'Not found' }, { status: 404 })
